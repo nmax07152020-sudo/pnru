@@ -274,6 +274,10 @@ body.night-theme .empty{color:#a8b8ce}
  .print-sign-label{font-size:9px;margin-bottom:9mm}
  .print-sign-name{font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
  .print-signatory-right .print-sign-name{white-space:normal}
+.print-signatory .print-sign-role{font-size:9px;margin-top:3px}
+.print-navigators{font-size:8.5px;line-height:1.35;margin-top:7mm;color:#24364b}
+.print-navigators-title{font-weight:800;margin-bottom:2mm}
+
  .print-sign-role{font-size:9px;margin-top:3px}
  #adminDashboardMount #publicView>.print-cover-page,#adminDashboardMount #publicView>.print-signature-page{display:flex!important}
 }
@@ -429,6 +433,22 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
 .sms-embed-frame{display:block;width:100%;height:1050px;border:0;background:#f3f6fb}
 #admin-sms-panel .panel-head{align-items:center}
 @media(max-width:620px){.sms-embed-frame{height:1120px}#admin-sms-panel{padding:12px}#admin-sms-panel .panel-head{align-items:flex-start;flex-direction:column}}
+
+/* iOS Safari: prevent automatic phone-number link styling from turning hotline text blue */
+@supports (-webkit-touch-callout: none) {
+  .hotline-row,
+  .hotline-row strong,
+  .hotline-row span,
+  .hotline-row span a,
+  .hotline-row a,
+  .hotline-row a[x-apple-data-detectors],
+  .hotline-row [x-apple-data-detectors] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-decoration: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -536,7 +556,7 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
     <section class="card panel print-hospital-tally" id="printHospitalTally" style="margin-bottom:15px">
       <div class="panel-head"><div><h3 class="dashboard-heading"><span class="section-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h16v16M2 21h20M10 9h4m-2-2v4M8 21v-5h8v5"/></svg></span><span>Hospital Referral Tally Board</span></h3><div class="sub">Referral totals by receiving hospital</div></div></div>
       <div class="table-wrap"><table class="mini-table hospital-table">
-        <thead><tr><th>Receiving Hospital</th><th>Referral Volume</th><th style="text-align:right">Coordinated</th><th style="text-align:right">Refused</th><th style="text-align:right">Total</th></tr></thead>
+        <thead><tr><th>Receiving Hospital</th><th>Referral Volume</th><th style="text-align:right">Accepted</th><th style="text-align:right">Refused</th><th style="text-align:right">Total Referrals</th></tr></thead>
         <tbody id="printHospitalBreakdown"><tr><td colspan="5" class="empty">No hospital records for this period</td></tr></tbody>
       </table></div>
     </section>
@@ -551,7 +571,19 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
     <section class="print-signature-page" aria-label="Report preparation and approval">
       <div class="print-signature-note">This dashboard report is respectfully submitted for reference and official reporting.</div>
       <div class="print-signature-row">
-        <div class="print-signatory"><div class="print-sign-label">Prepared By:</div><div class="print-sign-name">Erwin R. Alincastre, RN</div></div>
+        <div class="print-signatory">
+          <div class="print-sign-label">Prepared By:</div>
+          <div class="print-sign-name">Erwin R. Alincastre, RN</div>
+          <div class="print-sign-role">Patient's Navigation Coordinator</div>
+          <div class="print-navigators">
+            <div class="print-navigators-title">The Navigators:</div>
+            <div>Ronah Angela DS Orlain</div>
+            <div>Angelica D. Ortega</div>
+            <div>Rachelle P. Ledesma</div>
+            <div>Princess Joyce B. Oliveros</div>
+            <div>Jerome Mislang</div>
+          </div>
+        </div>
         <div class="print-signatory print-signatory-right"><div class="print-sign-label"> </div><div class="print-sign-name">Concepcion Garcia Lat, MD, MHM</div><div class="print-sign-role">City Health Officer</div></div>
       </div>
     </section>
@@ -649,12 +681,12 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
 <div id="hospitalModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="hospitalModalTitle" onclick="if(event.target===this)closeHospitalModal()">
   <div class="card modal-card hospital-modal-compact">
     <div class="modal-head">
-      <div><h3 id="hospitalModalTitle" style="margin:0">Hospital Referral Tally Board</h3><p class="sub">Per-hospital Coordinated, Refused and total referrals</p></div>
+      <div><h3 id="hospitalModalTitle" style="margin:0">Hospital Referral Tally Board</h3><p class="sub">Per-hospital Accepted, Refused and total referrals</p></div>
       <button class="btn btn-muted" type="button" onclick="closeHospitalModal()">Close ✕</button>
     </div>
     <div class="table-wrap">
       <table class="mini-table hospital-table">
-        <thead><tr><th>Receiving Hospital</th><th>Referral Volume</th><th style="text-align:right">Coordinated</th><th style="text-align:right">Refused</th><th style="text-align:right">Total</th></tr></thead>
+        <thead><tr><th>Receiving Hospital</th><th>Referral Volume</th><th style="text-align:right">Accepted</th><th style="text-align:right">Refused</th><th style="text-align:right">Total Referrals</th></tr></thead>
         <tbody id="hospitalBreakdown"><tr><td colspan="5" class="empty">No hospital records for this period</td></tr></tbody>
       </table>
     </div>

@@ -455,6 +455,15 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
 .pdf-interpretation p{margin:0}
 @media print{.pdf-interpretation{background:#f8fafc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
+
+@media print{
+ #adminDashboardMount .pnru-print-chart-image{display:block!important;max-width:100%!important;height:auto!important;object-fit:contain;break-inside:avoid;page-break-inside:avoid}
+ #adminDashboardMount .chart-wrap{min-height:150px!important;height:auto!important;overflow:visible!important}
+ #adminDashboardMount .gender-chart-compact{min-height:190px!important}
+ #adminDashboardMount .profile-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
+ #adminDashboardMount .profile-section{break-inside:avoid;page-break-inside:avoid}
+}
+
 </style>
 </head>
 <body>
@@ -985,10 +994,53 @@ function setTheme(mode){
  try{localStorage.setItem("antipolo-pnru-theme",night?"night":"day");}catch(e){}
 }
 function toggleTheme(){setTheme(document.body.classList.contains("night-theme")?"day":"night");}
-function printAdminDashboard(){
- const now=new Date();const el=$("printReportDate");if(el)el.textContent="Generated: "+now.toLocaleString("en-PH");
- $("printHospitalBreakdown").innerHTML=$("hospitalBreakdown").innerHTML;
- window.print();
+let __pnruPrintCanvasReplacements=[];
+function __pnruRestorePrintCanvases(){
+ __pnruPrintCanvasReplacements.forEach(item=>{
+  if(item.image&&item.image.parentNode)item.image.parentNode.replaceChild(item.canvas,item.image);
+ });
+ __pnruPrintCanvasReplacements=[];
+}
+window.addEventListener("afterprint",__pnruRestorePrintCanvases);
+async function printAdminDashboard(){
+ const button=$("settingsExportPdfBtn");
+ if(button){button.disabled=true;button.dataset.originalText=button.innerHTML;button.innerHTML="Preparing PDF…";}
+ try{
+  const now=new Date();const el=$("printReportDate");if(el)el.textContent="Generated: "+now.toLocaleString("en-PH");
+  const hospitalBreakdown=$("hospitalBreakdown"),printHospitalBreakdown=$("printHospitalBreakdown");
+  if(hospitalBreakdown&&printHospitalBreakdown)printHospitalBreakdown.innerHTML=hospitalBreakdown.innerHTML;
+
+  /* Allow dashboard charts and their labels to finish painting before snapshotting. */
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  await new Promise(resolve=>setTimeout(resolve,350));
+
+  const dashboard=$("adminDashboardMount");
+  if(dashboard){
+   dashboard.querySelectorAll("canvas").forEach(canvas=>{
+    try{
+     const image=document.createElement("img");
+     image.src=canvas.toDataURL("image/png");
+     image.alt=canvas.getAttribute("aria-label")||"Dashboard chart";
+     const rect=canvas.getBoundingClientRect();
+     image.style.width=(rect.width||canvas.clientWidth||canvas.width)+"px";
+     image.style.height=(rect.height||canvas.clientHeight||canvas.height)+"px";
+     image.style.maxWidth="100%";
+     image.style.objectFit="contain";
+     image.className="pnru-print-chart-image";
+     __pnruPrintCanvasReplacements.push({canvas,image});
+     canvas.parentNode.replaceChild(image,canvas);
+    }catch(snapshotError){console.warn("Unable to snapshot dashboard chart for PDF:",snapshotError);}
+   });
+  }
+  await new Promise(resolve=>requestAnimationFrame(resolve));
+  window.print();
+ }catch(error){
+  __pnruRestorePrintCanvases();
+  console.error("Dashboard PDF preparation failed:",error);
+  alert("Unable to prepare the dashboard PDF. Please try again.");
+ }finally{
+  if(button){button.disabled=false;button.innerHTML=button.dataset.originalText||'<span aria-hidden="true">⇩</span> Save / Export Dashboard to PDF';}
+ }
 }
 const PNRU_OTA_MANIFEST_URL="https://raw.githubusercontent.com/nmax07152020-sudo/pnru/main/latest.json";
 async function checkPublishedOtaVersion(){

@@ -449,6 +449,12 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
   }
 }
 
+
+.pdf-interpretation{margin:9px 0 2px;padding:8px 10px;border-left:3px solid #64748b;background:#f8fafc;color:#263548;font-size:10px;line-height:1.45;break-inside:avoid;page-break-inside:avoid}
+.pdf-interpretation strong{display:block;font-size:10px;margin-bottom:3px;color:#183b60}
+.pdf-interpretation p{margin:0}
+@media print{.pdf-interpretation{background:#f8fafc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 </style>
 </head>
 <body>
@@ -525,6 +531,7 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
     <section class="card panel admin-only-ranking" id="adminBarangayRankingPanel" style="margin-bottom:15px">
       <div class="panel-head"><div><h3 class="dashboard-heading"><span class="section-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 16v-5h3v5m2 0V7h3v9m2 0v-8h2v8"/></svg></span><span>Barangay Patient Ranking</span></h3></div><span class="pill" id="barangayRankingTotal">0 patients</span></div>
       <div class="barangay-ranking-chart" id="barangayRankingBody"><div class="empty">Loading barangay ranking…</div></div>
+      <div class="pdf-interpretation"><strong>Interpretation</strong><p>This ranking shows the distribution of recorded patient referrals and assistance by barangay during the selected reporting period. Barangays with higher counts represent areas with more recorded patient navigation and referral activity. These figures may help guide service monitoring, barangay coordination, and the allocation of patient assistance resources.</p></div>
     </section>
     <div class="grid2 dashboard-overview-grid" id="nav-client-profile">
       <section class="card panel compact-panel">
@@ -559,10 +566,12 @@ body.night-theme .update-version-card{background:#102d4d;border-color:#244c73}bo
         <thead><tr><th>Receiving Hospital</th><th>Referral Volume</th><th style="text-align:right">Accepted</th><th style="text-align:right">Refused</th><th style="text-align:right">Total Referrals</th></tr></thead>
         <tbody id="printHospitalBreakdown"><tr><td colspan="5" class="empty">No hospital records for this period</td></tr></tbody>
       </table></div>
+      <div class="pdf-interpretation"><strong>Interpretation</strong><p>This tally summarizes the recorded referral outcomes by receiving hospital for the selected reporting period. Accepted referrals indicate cases coordinated and accepted by the receiving facility, while refused referrals indicate cases that were not accepted. Total referrals represent the combined recorded outcomes and may be used to monitor referral coordination and identify facilities or processes that may need follow-up.</p></div>
     </section>
     <section class="card panel compact-transport" id="nav-ambulance" style="margin-bottom:15px">
       <div class="panel-head"><div><h3 class="dashboard-heading"><span class="section-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 11h4l3 3v3h-7M7 17h.01M18 17h.01M8 10h3m-1.5-1.5v3"/></svg></span><span>Ambulance Transport / Transfer by Dispatching Unit / Barangay</span></h3><div class="sub">Compact table with proportional bar graph</div></div><span class="pill" id="transportTotal">Overall: —</span></div>
       <div class="table-wrap"><table class="mini-table transport-table"><thead><tr><th>Dispatching Unit / Barangay</th><th>Distribution</th><th style="text-align:right">Total Entries</th></tr></thead><tbody id="transportBreakdown"><tr><td colspan="3" class="empty">No dispatching unit / barangay records for this period</td></tr></tbody></table></div>
+      <div class="pdf-interpretation"><strong>Interpretation</strong><p>This report presents the recorded ambulance transport and patient transfer entries by dispatching unit or barangay during the selected reporting period. Higher counts indicate more recorded transport activity from the corresponding unit or barangay. The information may support ambulance utilization monitoring, dispatch coordination, and operational planning. Counts reflect recorded entries and do not by themselves measure patient acuity or overall emergency incidence.</p></div>
     </section>
     <section class="card panel" id="publicBarangayRankingPanel" style="margin-bottom:15px">
       <div class="panel-head"><div><h3 class="dashboard-heading"><span class="section-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 16v-5h3v5m2 0V7h3v9m2 0v-8h2v8"/></svg></span><span>Barangay Patient Ranking</span></h3></div><span class="pill" id="publicBarangayRankingTotal">0 patients</span></div>
